@@ -1,0 +1,37 @@
+package first.robot;
+
+import org.wpilib.drive.DifferentialDrive;
+import org.wpilib.hardware.expansionhub.ExpansionHubMotor;
+
+import first.robot.Constants.DriveConstants;
+
+public class Drive {
+    private final ExpansionHubMotor leftMotor = new ExpansionHubMotor(DriveConstants.USB_PORT, DriveConstants.LEFT_MOTOR_PORT);
+    private final ExpansionHubMotor rightMotor = new ExpansionHubMotor(DriveConstants.USB_PORT, DriveConstants.RIGHT_MOTOR_PORT);
+
+    DifferentialDrive drive;
+
+    public Drive() {
+        leftMotor.setReversed(true);
+        rightMotor.setReversed(false);
+        leftMotor.setFloatOn0(false);
+        rightMotor.setFloatOn0(false);
+
+        leftMotor.setPercentagePower(0);
+        rightMotor.setPercentagePower(0);
+
+        leftMotor.setEnabled(true);
+        rightMotor.setEnabled(true);
+
+        drive = new DifferentialDrive(leftMotor::setPercentagePower, rightMotor::setPercentagePower);
+    }
+
+    public void arcadeDrive(double forward, double rotation) {
+        drive.arcadeDrive(forward, rotation);
+    }
+
+    public void resetEncoders() {
+        leftMotor.resetEncoder();
+        rightMotor.resetEncoder();
+    }
+}
