@@ -14,22 +14,8 @@ import org.wpilib.system.DataLogManager;
  * this project, you must also update the Main.java file in the project.
  */
 public class Robot extends OpModeRobot {
-
-  private final Launcher launcher = new Launcher();
-  private final Gamepad gamepad = new Gamepad(Constants.GAMEPAD_PORT);
-  private final Drive drive = new Drive();
-
-  public Launcher getLauncher() {
-    return launcher;
-  }
-
-  public Gamepad getGamepad() {
-    return gamepad;
-  }
-
-  public Drive getDrive() {
-    return drive;
-  }
+  public final Launcher launcher = new Launcher();
+  public final Drive drive = new Drive();
 
   /**
    * This function is run when the robot is first started up and should be used for any

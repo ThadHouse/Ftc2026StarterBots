@@ -7,34 +7,30 @@ import org.wpilib.opmode.Teleop;
 @Teleop(name = "Starter Bot Teleop", group = "Starter Bot")
 public class StarterBotTeleop extends PeriodicOpMode {
 
-    private final Launcher launcher;
-    private final Gamepad gamepad;
-    private final Drive drive;
+    private static final int GAMEPAD_PORT = 0;
+    private final Gamepad gamepad = new Gamepad(GAMEPAD_PORT)
 
     public StarterBotTeleop(Robot robot) {
-        this.launcher = robot.getLauncher();
-        this.gamepad = robot.getGamepad();
-        this.drive = robot.getDrive();
+
     }
 
     @Override
     public void periodic() {
 
-        drive.arcadeDrive(-gamepad.getLeftY(), gamepad.getRightX());
+        robot.drive.arcadeDrive(-gamepad.getLeftY(), gamepad.getRightX());
 
         /*
          * Here we give the user control of the speed of the launcher motor without automatically
          * queuing a shot.
          */
         if (gamepad.getNorthFaceButton()) {
-            launcher.startLauncher();
+            robot.launcher.startLauncher();
         } else if (gamepad.getEastFaceButton()) {
-            launcher.stopLauncher();
+            robot.launcher.stopLauncher();
         }
 
-        launcher.launch(gamepad.getRightBumperButton());
+        robot.launcher.launch(gamepad.getRightBumperButton());
 
         // TODO telemetry
     }
-
 }

@@ -6,15 +6,7 @@ import org.wpilib.opmode.PeriodicOpMode;
 
 @Autonomous(name = "Starter Bot Auto", group = "Starter Bot")
 public class StarterBotAuto extends PeriodicOpMode {
-
-    private final Launcher launcher;
-    private final Gamepad gamepad;
-    private final Drive drive;
-
     public StarterBotAuto(Robot robot) {
-        this.launcher = robot.getLauncher();
-        this.gamepad = robot.getGamepad();
-        this.drive = robot.getDrive();
     }
 
     private enum AutonomousState {
@@ -35,23 +27,23 @@ public class StarterBotAuto extends PeriodicOpMode {
 
         switch (autonomousState) {
             case LAUNCH:
-                launcher.launch(true);
+                robot.launcher.launch(true);
                 autonomousState = AutonomousState.WAIT_FOR_LAUNCH;
                 break;
             case WAIT_FOR_LAUNCH:
-                if (launcher.launch(false)) {
+                if (robot.launcher.launch(false)) {
                     shotsToFire -= 1;
                     if (shotsToFire > 0) {
                         autonomousState = AutonomousState.LAUNCH;
                     } else {
-                        drive.stopMotors();
-                        drive.resetEncoders();
+                        robot.drive.stopMotors();
+                        robot.drive.resetEncoders();
                         autonomousState = AutonomousState.DRIVING_AWAY_FROM_GOAL;
                     }
                 }
                 break;
             case DRIVING_AWAY_FROM_GOAL:
-                drive.arcadeDrive(0.5, 0);
+                robot.drive.arcadeDrive(0.5, 0);
             }
     }
 

@@ -3,9 +3,10 @@ package first.robot;
 import org.wpilib.drive.DifferentialDrive;
 import org.wpilib.hardware.expansionhub.ExpansionHubMotor;
 
-import first.robot.Constants.DriveConstants;
-
 public class Drive {
+    private static final int USB_PORT = 0;
+    private static final int LEFT_MOTOR_PORT = 1;
+    private  static final int RIGHT_MOTOR_PORT = 2;
     private final ExpansionHubMotor leftMotor = new ExpansionHubMotor(DriveConstants.USB_PORT, DriveConstants.LEFT_MOTOR_PORT);
     private final ExpansionHubMotor rightMotor = new ExpansionHubMotor(DriveConstants.USB_PORT, DriveConstants.RIGHT_MOTOR_PORT);
 
