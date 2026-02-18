@@ -7,11 +7,12 @@ import org.wpilib.opmode.Teleop;
 @Teleop(name = "Starter Bot Teleop", group = "Starter Bot")
 public class StarterBotTeleop extends PeriodicOpMode {
 
-    private static final int GAMEPAD_PORT = 0;
-    private final Gamepad gamepad = new Gamepad(GAMEPAD_PORT)
+    private final Robot robot;
+    private final Gamepad gamepad;
 
-    public StarterBotTeleop(Robot robot) {
-
+    public StarterBotTeleop(Robot robot, DefaultDriverStation driverStation) {
+        this.robot = robot;
+        this.gamepad = driverStation.getGamepad(0);
     }
 
     @Override

@@ -13,6 +13,7 @@ import org.wpilib.system.DataLogManager;
  * the TimedRobot documentation. If you change the name of this class or the package after creating
  * this project, you must also update the Main.java file in the project.
  */
+@DriverStationInstance(DefaultDriverStation.class)
 public class Robot extends OpModeRobot {
   public final Launcher launcher = new Launcher();
   public final Drive drive = new Drive();

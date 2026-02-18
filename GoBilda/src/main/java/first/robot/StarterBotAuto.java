@@ -6,7 +6,10 @@ import org.wpilib.opmode.PeriodicOpMode;
 
 @Autonomous(name = "Starter Bot Auto", group = "Starter Bot")
 public class StarterBotAuto extends PeriodicOpMode {
+    private final Robot robot;
+
     public StarterBotAuto(Robot robot) {
+        this.robot = robot;
     }
 
     private enum AutonomousState {
